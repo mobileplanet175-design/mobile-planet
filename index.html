@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="MOBILE PLANET - Your Trusted Mobile Store in Butwal, Nepal. Shop smartphones, accessories and gadgets.">
+  <title>MOBILE PLANET | Your Trusted Mobile Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">Welcome to MOBILE PLANET — Smart choices. Better prices. <a href="#products">Shop now <span>→</span></a></div>
+  <header class="site-header">
+    <div class="header-main container">
+      <a class="brand" href="#" aria-label="MOBILE PLANET home">
+        <span class="brand-mark">M<span>P</span></span>
+        <span class="brand-copy"><strong>MOBILE PLANET</strong><small>Your Trusted Mobile Store</small></span>
+      </a>
+      <form class="search-box" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Search phones, brands and accessories..." aria-label="Search products">
+        <button aria-label="Search"><span class="search-icon">⌕</span></button>
+      </form>
+      <div class="header-actions">
+        <button class="icon-action" id="accountBtn" title="Account"><span>♙</span><small>Account</small></button>
+        <button class="icon-action" id="wishlistBtn" title="Wishlist"><span>♡</span><small>Wishlist</small><i id="wishlistCount">0</i></button>
+        <button class="icon-action cart-action" id="cartBtn" title="Shopping cart"><span>🛒</span><small>Cart</small><i id="cartCount">0</i></button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+    <nav class="nav-bar">
+      <div class="container nav-inner" id="navInner">
+        <a href="#home" class="active">Home</a><a href="#products">All Products</a><a href="#categories">Categories</a><a href="#brands">Brands</a><a href="#offers">Special Offers</a><a href="#contact">Contact</a>
+        <button id="adminOpen" class="admin-link">Admin Panel ↗</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow"><b></b> YOUR SMARTPHONE DESTINATION</span>
+        <h1>Upgrade your<br>world. <em>Stay</em> connected.</h1>
+        <p>Discover the latest smartphones, genuine accessories and amazing deals — all in one place.</p>
+        <div class="hero-buttons"><a href="#products" class="btn btn-orange">Explore products <span>→</span></a><a href="#contact" class="text-link">Visit our store <span>↗</span></a></div>
+        <div class="hero-trust"><div class="trust-avatars"><span>✓</span><span>★</span><span>+</span></div><div><strong>Your trusted local store</strong><small>Quality products. Friendly service.</small></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-glow"></div><div class="hero-tag">NEW ARRIVALS <b>✦</b></div>
+        <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=900&q=85" alt="Premium smartphone" class="hero-phone">
+        <div class="hero-price"><small>SMARTER CHOICE</small><strong>Find your<br>next phone.</strong><span>At MOBILE PLANET</span></div>
+        <div class="floating-chip">✦ Genuine products</div>
+      </div>
+    </section>
+
+    <section class="benefits container">
+      <div class="benefit"><span>✓</span><div><strong>Genuine products</strong><small>Quality you can trust</small></div></div>
+      <div class="benefit"><span>↗</span><div><strong>Nepal-wide delivery</strong><small>We deliver to your doorstep</small></div></div>
+      <div class="benefit"><span>♧</span><div><strong>Friendly support</strong><small>Here when you need us</small></div></div>
+      <div class="benefit"><span>₨</span><div><strong>Great value</strong><small>Deals worth checking out</small></div></div>
+    </section>
+
+    <section class="section container" id="categories">
+      <div class="section-heading"><div><span class="eyebrow">BROWSE BY TYPE</span><h2>Shop by category</h2></div><a href="#products" class="text-link">View all products →</a></div>
+      <div class="category-grid">
+        <button class="category-card" data-category="Smartphones"><span class="category-symbol">▣</span><strong>Smartphones</strong><small>Latest devices</small></button>
+        <button class="category-card" data-category="Accessories"><span class="category-symbol">◉</span><strong>Accessories</strong><small>Everyday essentials</small></button>
+        <button class="category-card" data-category="Audio"><span class="category-symbol">♫</span><strong>Audio</strong><small>Listen your way</small></button>
+        <button class="category-card" data-category="Wearables"><span class="category-symbol">◷</span><strong>Wearables</strong><small>Stay in sync</small></button>
+      </div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow">THE GOOD STUFF</span><h2>Featured products</h2><p class="muted">Find the right tech for your everyday life.</p></div><span class="result-count" id="resultCount"></span></div>
+        <div class="filter-row">
+          <div class="filter-tabs" id="filterTabs"><button class="selected" data-filter="All">All</button><button data-filter="Smartphones">Phones</button><button data-filter="Accessories">Accessories</button><button data-filter="Audio">Audio</button><button data-filter="Wearables">Wearables</button></div>
+          <div class="sort-wrap"><label for="sortSelect">Sort by</label><select id="sortSelect"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A–Z</option></select></div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-state hidden" id="emptyState"><span>⌕</span><h3>No products found</h3><p>Try another search or category.</p><button class="btn btn-dark" id="clearFilters">Clear filters</button></div>
+      </div>
+    </section>
+
+    <section class="promo container" id="offers">
+      <div class="promo-copy"><span class="eyebrow">A LITTLE SOMETHING EXTRA</span><h2>Good tech.<br><em>Better deals.</em></h2><p>Explore our latest offers and find a device that fits your style and budget.</p><a href="#products" class="btn btn-light">Shop special offers →</a></div>
+      <div class="promo-visual"><div class="promo-circle"></div><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=650&q=85" alt="Smartphone promotion"><span class="promo-sticker">SMART<br>DEALS</span></div>
+    </section>
+
+    <section class="section container" id="brands">
+      <div class="section-heading"><div><span class="eyebrow">TOP PICKS</span><h2>Popular brands</h2></div></div>
+      <div class="brand-strip"><button data-brand="Apple">APPLE</button><button data-brand="Samsung">SAMSUNG</button><button data-brand="Xiaomi">XIAOMI</button><button data-brand="POCO">POCO</button><button data-brand="OnePlus">ONEPLUS</button><button data-brand="Realme">realme</button></div>
+    </section>
+
+    <section class="newsletter">
+      <div class="container newsletter-inner"><div><span class="eyebrow">STAY IN THE LOOP</span><h2>Good things are coming.</h2><p>Get updates on new arrivals and special offers.</p></div><form id="newsletterForm"><input type="email" id="newsletterEmail" placeholder="Your email address" required><button class="btn btn-orange">Subscribe →</button></form></div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-grid">
+      <div class="footer-about"><a class="brand footer-brand" href="#"><span class="brand-mark">M<span>P</span></span><span class="brand-copy"><strong>MOBILE PLANET</strong><small>Your Trusted Mobile Store</small></span></a><p>Your trusted destination for smartphones, accessories and gadgets in Butwal, Nepal.</p><a class="footer-phone" href="tel:9857031754">☎ &nbsp;9857031754</a></div>
+      <div><h4>Explore</h4><a href="#products">All products</a><a href="#categories">Categories</a><a href="#offers">Special offers</a><a href="#brands">Brands</a></div>
+      <div><h4>Customer care</h4><a href="#" id="footerAccount">My account</a><a href="#" id="footerOrders">Order tracking</a><a href="#contact">Delivery information</a><a href="#contact">Contact us</a></div>
+      <div><h4>Visit our store</h4><p>Butwal, Rupandehi<br>Nepal</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=MOBILE+PLANET+Butwal+Rupandehi">Get directions ↗</a><a href="https://wa.me/9779857031754" target="_blank" rel="noopener">WhatsApp us ↗</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> MOBILE PLANET. All rights reserved.</span><span>Made for smarter shopping in Nepal.</span></div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/9779857031754?text=Namaste%20MOBILE%20PLANET" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">☏</a>
+
+  <!-- Shared modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></section></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
